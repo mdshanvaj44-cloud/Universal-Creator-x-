@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171a20">
+<title>Universal Creator X</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">X</span><span>UNIVERSAL CREATOR <b>X</b><small>CREATION ENGINE</small></span></div>
+    <div class="project-name">अभी का प्रोजेक्ट <strong id="projectName">Untitled World</strong></div>
+    <div class="top-actions">
+      <button id="saveBtn" class="btn secondary">सेव</button>
+      <button id="exportBtn" class="btn secondary">एक्सपोर्ट</button>
+      <button id="playBtn" class="btn primary">▶ टेस्ट</button>
+    </div>
+  </header>
+
+  <nav class="mainnav">
+    <button class="nav-item active" data-panel="world">वर्ल्ड</button>
+    <button class="nav-item" data-panel="objects">ऑब्जेक्ट</button>
+    <button class="nav-item" data-panel="terrain">टेर्रेन</button>
+    <button class="nav-item" data-panel="ai">AI सहायक</button>
+  </nav>
+
+  <main class="workspace">
+    <aside class="left-panel">
+      <div class="panel-heading"><span id="leftTitle">वर्ल्ड टूल्स</span><span class="muted">UCX</span></div>
+      <section class="tool-section" id="worldPanel">
+        <label>वर्ल्ड प्रीसेट</label>
+        <select id="worldPreset">
+          <option value="starter">शुरुआती मैदान</option>
+          <option value="town">छोटा शहर</option>
+          <option value="coast">समुद्र किनारे का इलाका</option>
+          <option value="hills">पहाड़ी इलाका</option>
+        </select>
+        <button class="wide-btn" id="generateWorld">＋ वर्ल्ड जनरेट करें</button>
+        <p class="help">यह शुरुआती प्रक्रियात्मक वर्ल्ड बनाता है। इसे आगे बड़े टेरेन, सड़कों और एसेट्स से बढ़ाया जा सकता है।</p>
+        <div class="divider"></div>
+        <label>दृश्य</label>
+        <button class="wide-btn subtle-btn" id="resetView">कैमरा रीसेट करें</button>
+        <button class="wide-btn subtle-btn" id="gridToggle">ग्रिड दिखाएँ / छिपाएँ</button>
+      </section>
+
+      <section class="tool-section hidden" id="objectsPanel">
+        <label>ऑब्जेक्ट जोड़ें</label>
+        <div class="button-grid">
+          <button class="tool-btn" data-add="box">घन</button>
+          <button class="tool-btn" data-add="sphere">गोला</button>
+          <button class="tool-btn" data-add="cylinder">सिलेंडर</button>
+          <button class="tool-btn" data-add="tree">पेड़</button>
+          <button class="tool-btn" data-add="building">इमारत</button>
+          <button class="tool-btn" data-add="car">कार</button>
+        </div>
+        <div class="divider"></div>
+        <label>चुना हुआ ऑब्जेक्ट</label>
+        <div id="selectionName" class="selection-name">कोई ऑब्जेक्ट नहीं चुना</div>
+        <button class="wide-btn danger-btn" id="deleteObject">चुना हुआ हटाएँ</button>
+      </section>
+
+      <section class="tool-section hidden" id="terrainPanel">
+        <label>इलाके का आकार</label>
+        <input id="terrainSize" type="range" min="20" max="100" value="50">
+        <div class="range-value"><span>छोटा</span><b id="terrainSizeValue">50</b><span>बड़ा</span></div>
+        <label>ऊँचाई का प्रभाव</label>
+        <input id="terrainHeight" type="range" min="1" max="18" value="7">
+        <div class="range-value"><span>समतल</span><b id="terrainHeightValue">7</b><span>पहाड़ी</span></div>
+        <button class="wide-btn" id="makeTerrain">टेरेन फिर से बनाएँ</button>
+        <p class="help">यह प्रोटोटाइप जालीदार भू-भाग बनाता है। अगली अवस्था में वास्तविक हाई-रेज़ोल्यूशन टेरेन और चंक स्ट्रीमिंग जोड़ी जाएगी।</p>
+      </section>
+
+      <section class="tool-section hidden" id="aiPanel">
+        <label>AI क्रिएटर निर्देश</label>
+        <textarea id="aiPrompt" rows="5" placeholder="उदाहरण: एक छोटा शहर बनाओ जिसमें सड़क, घर और पेड़ हों।"></textarea>
+        <button class="wide-btn" id="runAI">निर्देश लागू करें</button>
+        <p class="help">यह शुरुआती कमांड सहायक है। अभी यह सीमित कमांड पहचानता है; इसे आगे वास्तविक AI API से जोड़ा जा सकता है।</p>
+        <div id="aiResponse" class="ai-response">आपका निर्देश यहाँ समझाया जाएगा।</div>
+      </section>
+    </aside>
+
+    <section class="viewport-wrap">
+      <div class="viewport-toolbar">
+        <div class="view-label"><span class="live-dot"></span> 3D वर्ल्ड व्यू</div>
+        <div class="transform-tools">
+          <button class="mode-btn active" data-mode="translate" title="Move">↔</button>
+          <button class="mode-btn" data-mode="rotate" title="Rotate">⟳</button>
+          <button class="mode-btn" data-mode="scale" title="Scale">⤢</button>
+        </div>
+        <div class="viewport-status" id="viewportStatus">तैयार</div>
+      </div>
+      <div id="viewport"></div>
+      <div class="viewport-hint">ड्रैग: कैमरा घुमाएँ · स्क्रॉल: ज़ूम · ऑब्जेक्ट चुनें: टैप / क्लिक</div>
+      <div class="bottom-bar">
+        <span>UCX VIEWPORT</span><span id="objectCount">0 ऑब्जेक्ट</span><span id="fps">रेंडरिंग सक्रिय</span>
+      </div>
+    </section>
+
+    <aside class="right-panel">
+      <div class="panel-heading">इंस्पेक्टर <span class="muted">PROPERTIES</span></div>
+      <div id="inspectorEmpty" class="empty-state">वर्ल्ड में किसी ऑब्जेक्ट को चुनें। उसकी सेटिंग यहाँ दिखाई देगी।</div>
+      <div id="inspector" class="hidden">
+        <div class="property-title" id="inspectorName">Object</div>
+        <label>नाम</label><input id="objName" type="text">
+        <div class="divider"></div>
+        <label>स्थिति (Position)</label>
+        <div class="triple">
+          <div><small>X</small><input id="posX" type="number" step="0.5"></div>
+          <div><small>Y</small><input id="posY" type="number" step="0.5"></div>
+          <div><small>Z</small><input id="posZ" type="number" step="0.5"></div>
+        </div>
+        <label>आकार (Scale)</label>
+        <div class="triple">
+          <div><small>X</small><input id="scaleX" type="number" step="0.1" min="0.1"></div>
+          <div><small>Y</small><input id="scaleY" type="number" step="0.1" min="0.1"></div>
+          <div><small>Z</small><input id="scaleZ" type="number" step="0.1" min="0.1"></div>
+        </div>
+        <label>रंग</label><input id="objColor" type="color" value="#7d9fb5" class="color-input">
+        <button class="wide-btn subtle-btn" id="focusObject">ऑब्जेक्ट पर फोकस</button>
+      </div>
+      <div class="divider"></div>
+      <div class="panel-heading small-heading">सीन हायरार्की</div>
+      <div id="hierarchy" class="hierarchy"></div>
+    </aside>
+  </main>
+  <footer class="footer"><span>Universal Creator X · प्रारंभिक कार्यशील प्रोटोटाइप</span><span>लोकल प्रोजेक्ट · v0.1</span></footer>
+</div>
+<div id="toast" class="toast"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
