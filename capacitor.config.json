@@ -1,0 +1,6 @@
+{
+  "appId": "com.ucx.creator",
+  "appName": "Universal Creator X",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

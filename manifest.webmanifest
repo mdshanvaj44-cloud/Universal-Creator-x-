@@ -1,0 +1,11 @@
+{
+  "name": "Universal Creator X Professional",
+  "short_name": "UCX Pro",
+  "description": "Local-first creative workspace for 3D scenes, animation planning, film production and 2D design.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f8fd",
+  "theme_color": "#f5f9ff",
+  "orientation": "any",
+  "icons": []
+}
